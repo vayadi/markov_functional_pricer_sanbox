@@ -1,0 +1,17 @@
+[build-system]
+requires = ["scikit-build-core>=0.8", "pybind11>=2.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "mfmodel"
+version = "0.1.0"
+description = "Single-asset Markov functional model calibrated to an implied volatility surface (C++ core)"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.scikit-build]
+cmake.args = ["-DMFM_BUILD_DEMO=OFF"]
+wheel.packages = ["python/mfmodel"]
